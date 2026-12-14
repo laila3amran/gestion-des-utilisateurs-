@@ -1,0 +1,171 @@
+  /* Small custom styles; layout and components are mainly Tailwind utilities. */
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(5px);
+  }
+
+  .modal-backdrop.hidden {
+    display: none;
+  }
+
+  .modal-panel {
+    width: 100%;
+    max-width: 30rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.25rem;
+    background: #fff;
+    padding: 1.5rem;
+    box-shadow: 0 25px 70px rgba(15, 23, 42, 0.2);
+    animation: modalIn 160ms ease-out;
+  }
+
+  .form-input {
+    display: block;
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 0.75rem 0.875rem;
+    color: #0f172a;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .form-input::placeholder {
+    color: #94a3b8;
+  }
+
+  .form-input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 4px #f5f3ff;
+  }
+
+  .form-input.invalid {
+    border-color: #ef4444;
+  }
+
+  .field-error {
+    min-height: 1rem;
+    margin-top: 0.25rem;
+    color: #dc2626;
+    font-size: 0.75rem;
+  }
+
+  .action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 0.65rem;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+  }
+
+  .action-button:active {
+    transform: scale(0.97);
+  }
+
+  .edit-button {
+    color: #6d28d9;
+    background: #f5f3ff;
+  }
+
+  .edit-button:hover {
+    background: #ede9fe;
+  }
+
+  .delete-button {
+    color: #dc2626;
+    background: #fef2f2;
+  }
+
+  .delete-button:hover {
+    background: #fee2e2;
+  }
+
+  .user-avatar {
+    display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.8rem;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .toast-message {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 70;
+    max-width: calc(100vw - 2rem);
+    border: 1px solid #bbf7d0;
+    border-radius: 0.85rem;
+    background: #f0fdf4;
+    padding: 0.85rem 1rem;
+    color: #166534;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .toast-message.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes modalIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .modal-panel {
+      padding: 1.25rem;
+    }
+
+    .toast-message {
+      right: 0.75rem;
+      bottom: 0.75rem;
+    }
+  }

@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+.login-input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 12px 14px;
+  color: #0f172a;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.login-input::placeholder { color: #94a3b8; }
+.login-input:focus {
+  border-color: #8b5cf6;
+  background: #fff;
+  box-shadow: 0 0 0 4px #f5f3ff;
+}
+.login-input.invalid { border-color: #ef4444; }
